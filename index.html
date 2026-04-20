@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Appachchi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 50%, #020617 100%);
+        }
+
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Elegant Animations */
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .floating {
+            animation: subtle-float 4s ease-in-out infinite;
+        }
+        
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .gold-glow:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .fade-in-scale {
+            opacity: 0;
+            transform: scale(0.98) translateY(10px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .fade-in-scale.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .luxury-card {
+            background: linear-gradient(135deg, #ffffff 0%, #faf8f2 50%, #ebe0c8 100%);
+            box-shadow: 
+                0 40px 80px -15px rgba(0,0,0,0.8),
+                0 0 50px rgba(212, 175, 55, 0.2),
+                inset 0 0 30px rgba(255,255,255,0.9);
+            border: 1px solid #eaddc0;
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(to right, #b8860b, #fff3cd, #b8860b, #fff3cd, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: gold-shine 6s linear infinite;
+        }
+
+        @keyframes gold-shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .elegant-border {
+            position: relative;
+        }
+        .elegant-border::before {
+            content: '';
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 1.3rem;
+            pointer-events: none;
+        }
+        .elegant-border::after {
+            content: '';
+            position: absolute;
+            top: 18px; left: 18px; right: 18px; bottom: 18px;
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+            border-radius: 1.1rem;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center overflow-hidden m-0 text-slate-800 antialiased selection:bg-[#d4af37] selection:text-white">
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Intro Container -->
+    <div id="intro-container" class="text-center z-10 flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
+        <h2 class="text-sm tracking-[0.3em] text-slate-400 uppercase mb-8 font-light">A Special Message</h2>
+        
+        <button onclick="openCard()" class="floating group relative bg-transparent border border-[#d4af37] text-[#d4af37] px-10 py-4 rounded-full font-serif text-xl tracking-wide gold-glow overflow-hidden">
+            <span class="relative z-10">Tap to Reveal</span>
+            <div class="absolute inset-0 bg-[#d4af37] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left opacity-10"></div>
+        </button>
+    </div>
+
+    <!-- The Professional Card -->
+    <div id="card-container" class="hidden fade-in-scale relative w-full max-w-lg mx-auto px-4 z-20">
+        <div class="luxury-card rounded-2xl md:rounded-3xl p-8 md:p-12 elegant-border text-center relative overflow-hidden">
+            
+            <!-- Corner Ornaments -->
+            <div class="absolute top-5 left-5 text-[#d4af37] opacity-60 text-xl md:text-2xl pointer-events-none">✧</div>
+            <div class="absolute top-5 right-5 text-[#d4af37] opacity-60 text-xl md:text-2xl pointer-events-none">✧</div>
+            <div class="absolute bottom-5 left-5 text-[#d4af37] opacity-60 text-xl md:text-2xl pointer-events-none">✧</div>
+            <div class="absolute bottom-5 right-5 text-[#d4af37] opacity-60 text-xl md:text-2xl pointer-events-none">✧</div>
+            
+            <!-- Minimalist decorative line -->
+            <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto mb-6"></div>
+
+            <h1 class="font-serif text-xl md:text-2xl tracking-[0.2em] uppercase font-bold text-slate-800 mb-3 opacity-90">
+                Happy Birthday
+            </h1>
+            <h2 class="font-serif text-5xl md:text-6xl italic gold-text-gradient mb-8 leading-tight drop-shadow-sm font-bold">
+                Appachchi
+            </h2>
+            
+            <div class="space-y-5 text-slate-700 leading-relaxed font-light text-base md:text-lg px-2 md:px-6">
+                <p>
+                    Thank you for being my hero, my guide, and my constant supporter. Your strength, patience, and wisdom have shaped my world in the most beautiful ways.
+                </p>
+                <p>
+                    Wishing you a day filled with quiet joy, surrounded by the people who love and respect you deeply. You deserve nothing but the absolute best today and always.
+                </p>
+            </div>
+            
+            <div class="mt-10 pt-6 relative">
+                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-24 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"></div>
+                <p class="font-serif text-xl md:text-2xl text-slate-800 italic opacity-90">With all my love and gratitude</p>
+            </div>
+        </div>
+        
+        <!-- Subtle Replay button -->
+        <div class="text-center mt-6">
+            <button onclick="resetCard()" class="text-slate-400 hover:text-[#d4af37] transition-colors duration-300 text-xs tracking-widest uppercase font-medium flex items-center justify-center mx-auto space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Close & Replay</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- UI Logic ---
+        const introContainer = document.getElementById('intro-container');
+        const cardContainer = document.getElementById('card-container');
+        let cardOpened = false;
+
+        function openCard() {
+            if (cardOpened) return;
+            cardOpened = true;
+
+            // Fade out intro smoothly
+            introContainer.style.opacity = '0';
+            introContainer.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                introContainer.classList.add('hidden');
+                cardContainer.classList.remove('hidden');
+                
+                // Trigger reflow
+                void cardContainer.offsetWidth; 
+                cardContainer.classList.add('active');
+                
+                // Fire elegant confetti
+                setTimeout(fireConfetti, 300);
+            }, 700);
+        }
+
+        function resetCard() {
+            cardOpened = false;
+            
+            // Hide card
+            cardContainer.classList.remove('active');
+            
+            setTimeout(() => {
+                cardContainer.classList.add('hidden');
+                
+                // Show intro
+                introContainer.classList.remove('hidden');
+                
+                // Small delay before fading intro back in
+                setTimeout(() => {
+                    introContainer.style.opacity = '1';
+                    introContainer.style.transform = 'translateY(0)';
+                }, 50);
+                
+                // Clear confetti
+                particles = [];
+            }, 800);
+        }
+
+        // --- Elegant Confetti Logic ---
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = canvas.width / 2;
+                this.y = canvas.height / 2;
+                
+                // Randomly choose between cash and coins
+                this.type = Math.random() > 0.4 ? 'bill' : 'coin';
+                
+                // Softer explosion effect
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 12 + 4;
+                this.vx = Math.cos(angle) * velocity;
+                this.vy = Math.sin(angle) * velocity - 10; 
+                
+                this.opacity = 1;
+                this.wobble = Math.random() * Math.PI * 2;
+                
+                if (this.type === 'bill') {
+                    this.w = Math.random() * 20 + 20; // bill width
+                    this.h = this.w * 0.45; // bill height
+                    this.gravity = 0.08; // bills fall slower/float
+                    this.friction = 0.96; 
+                    this.wobbleSpeed = Math.random() * 0.05 + 0.02;
+                } else {
+                    this.r = Math.random() * 6 + 6; // coin radius
+                    this.gravity = 0.25; // coins fall faster
+                    this.friction = 0.99; 
+                    this.wobbleSpeed = Math.random() * 0.1 + 0.05;
+                }
+            }
+
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                this.wobble += this.wobbleSpeed;
+                
+                if (this.y > canvas.height - 100) {
+                    this.opacity -= 0.015;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.opacity);
+                ctx.translate(this.x, this.y);
+                
+                if (this.type === 'bill') {
+                    // Fluttering 3D bill effect
+                    ctx.rotate(this.wobble);
+                    ctx.scale(Math.cos(this.wobble * 1.5), 1);
+                    
+                    // Draw green bill
+                    ctx.fillStyle = '#85bb65'; // US currency green
+                    ctx.shadowColor = 'rgba(0,0,0,0.1)';
+                    ctx.shadowBlur = 4;
+                    ctx.fillRect(-this.w/2, -this.h/2, this.w, this.h);
+                    
+                    // Bill inner border detail
+                    ctx.strokeStyle = '#4d7a3d';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(-this.w/2 + 2, -this.h/2 + 2, this.w - 4, this.h - 4);
+                    
+                    // Dollar sign/center detail
+                    ctx.fillStyle = '#4d7a3d';
+                    ctx.font = 'bold ' + (this.h * 0.6) + 'px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('$', 0, 0);
+                } else {
+                    // Spinning 3D coin effect
+                    ctx.scale(1, Math.abs(Math.cos(this.wobble * 2)));
+                    
+                    // Draw gold coin
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.r, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFD700'; // Pure gold
+                    ctx.shadowColor = 'rgba(0,0,0,0.2)';
+                    ctx.shadowBlur = 4;
+                    ctx.fill();
+                    
+                    // Coin details (rings)
+                    ctx.strokeStyle = '#DAA520';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.r * 0.6, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+                
+                ctx.restore();
+            }
+        }
+
+        function fireConfetti() {
+            // Explode 150 pieces of cash/coins!
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle());
+            }
+
+            if (!animationId) {
+                animate();
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            let activeParticles = false;
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                if (particles[i].opacity > 0 && particles[i].y < canvas.height + 50) {
+                    activeParticles = true;
+                }
+            }
+            
+            particles = particles.filter(p => p.opacity > 0 && p.y < canvas.height + 50);
+
+            if (activeParticles) {
+                animationId = requestAnimationFrame(animate);
+            } else {
+                animationId = null; 
+            }
+        }
+    </script>
+</body>
+</html>
